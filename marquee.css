@@ -506,3 +506,17 @@ html[data-theme="dark"] .pm:not(.pm--pause):not(.pm--mbl) .pm__item:hover .pm__l
 .pm--cards-link .pm__viewport.is-dragging {
     user-select: none;
 }
+
+/* style 6 — MBL leads: same tile, larger logo --------------------- */
+
+.pm--cards-link .pm__logo--lead {
+    height: 52px;
+    max-width: 124px;
+}
+
+@media (max-width: 720px) {
+    .pm--cards-link .pm__logo--lead {
+        height: 38px;
+        max-width: 96px;
+    }
+}
