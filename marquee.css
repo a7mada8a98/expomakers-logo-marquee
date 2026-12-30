@@ -386,3 +386,99 @@ html[data-theme="dark"] .pm:not(.pm--pause):not(.pm--mbl) .pm__item:hover .pm__l
         padding: 6px 9px;
     }
 }
+
+/* variant 6 — equal tiles, linked (owner's pick) ------------------ */
+
+.pm--cards-link {
+    --pm-gap: 20px;
+    --pm-bg: var(--bg-elevated);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 16px;
+}
+
+.pm--cards-link .pm__set {
+    align-items: stretch;
+}
+
+.pm--cards-link .pm__item {
+    width: 196px;
+    height: 96px;
+}
+
+.pm--cards-link .pm__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+    background: var(--bg-elevated);
+    text-decoration: none;
+    transition: border-color 200ms var(--ease), background 200ms var(--ease),
+                box-shadow 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.pm--cards-link .pm__tile:hover,
+.pm--cards-link .pm__tile:focus-visible {
+    border-color: var(--border-strong);
+    background: var(--bg-soft);
+    box-shadow: 0 8px 22px rgba(6, 47, 39, 0.10);
+    transform: translateY(-2px);
+}
+
+.pm--cards-link .pm__tile:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+.pm--cards-link .pm__logo {
+    --pm-logo-h: 34px;
+    height: var(--pm-logo-h);
+    width: auto;
+    max-width: 152px;
+    opacity: 0.8;
+}
+
+.pm--cards-link .pm__tile:hover .pm__logo,
+.pm--cards-link .pm__tile:focus-visible .pm__logo {
+    opacity: 1;
+    filter: none;
+}
+
+.pm--cards-link .pm__caption {
+    margin: 24px 0 0;
+    text-align: center;
+    font-family: var(--font);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--pm-muted);
+}
+
+@media (max-width: 720px) {
+    .pm--cards-link {
+        padding: 32px 0 12px;
+    }
+    .pm--cards-link .pm__item {
+        width: 148px;
+        height: 80px;
+    }
+    .pm--cards-link .pm__logo {
+        --pm-logo-h: 26px;
+        max-width: 116px;
+    }
+    .pm--cards-link .pm__caption {
+        margin-top: 18px;
+        font-size: 11px;
+    }
+}
+
+/* reduced motion: show the ten logos once, not three times --------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .pm__set .pm__item[aria-hidden="true"] {
+        display: none;
+    }
+}
