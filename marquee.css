@@ -482,3 +482,27 @@ html[data-theme="dark"] .pm:not(.pm--pause):not(.pm--mbl) .pm__item:hover .pm__l
         display: none;
     }
 }
+
+/* style 6 — swipe affordances -------------------------------------- */
+
+.pm--cards-link .pm__viewport {
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.pm--cards-link .pm__viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.pm--cards-link.js-drag .pm__track {
+    animation: none;
+}
+
+.pm--cards-link .pm__logo {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.pm--cards-link .pm__viewport.is-dragging {
+    user-select: none;
+}
