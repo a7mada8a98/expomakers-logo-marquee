@@ -1,0 +1,388 @@
+/* =========================================================
+   EXPOMAKERS — partner marquee studies
+   Shared mechanics for the five demo pages.
+   Each page loads this file plus its own variant class.
+   ========================================================= */
+
+.pm {
+    --pm-gap: 76px;
+    --pm-speed: 70s;
+    --pm-logo-h: 38px;
+    --pm-bg: var(--bg);
+    --pm-ink: var(--text);
+    --pm-muted: var(--text-muted);
+    --pm-line: var(--border);
+    background: var(--pm-bg);
+    padding: 46px 0 50px;
+    position: relative;
+}
+
+.pm + .home-offer {
+    border-top: 1px solid var(--border);
+}
+
+.pm__inner {
+    width: 100%;
+}
+
+.pm__head {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.pm__label {
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pm-muted);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.pm__head--center {
+    justify-content: center;
+    text-align: center;
+}
+
+.pm__head--split {
+    justify-content: space-between;
+}
+
+/* the moving row -------------------------------------------------- */
+
+.pm__viewport {
+    overflow: hidden;
+    -webkit-mask-image: var(--pm-mask, none);
+    mask-image: var(--pm-mask, none);
+}
+
+.pm__track {
+    display: flex;
+    width: max-content;
+    animation: pm-scroll var(--pm-speed) linear infinite;
+    will-change: transform;
+}
+
+.pm__track--reverse {
+    animation-direction: reverse;
+}
+
+.pm:hover .pm__viewport:not(.pm__viewport--nopause) .pm__track,
+.pm__viewport:focus-within .pm__track {
+    animation-play-state: paused;
+}
+
+@keyframes pm-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+
+.pm__set {
+    display: flex;
+    align-items: center;
+    gap: var(--pm-gap);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    padding-right: var(--pm-gap);
+    flex: none;
+}
+
+.pm__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.pm__logo {
+    display: block;
+    height: var(--pm-logo-h);
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.62;
+    transition: opacity 220ms var(--ease), filter 220ms var(--ease);
+}
+
+.pm__item:hover .pm__logo {
+    opacity: 1;
+    filter: none;
+}
+
+/* variant 1 — soft fade ------------------------------------------- */
+
+.pm--fade {
+    --pm-mask: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+/* variant 2 — two counter rows ------------------------------------ */
+
+.pm--rows {
+    --pm-mask: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 42px;
+}
+
+.pm--rows .pm__rows {
+    display: grid;
+    gap: 34px;
+}
+
+.pm--rows .pm__logo {
+    --pm-logo-h: 34px;
+    opacity: 0.55;
+}
+
+/* variant 3 — dark band with a pause control ---------------------- */
+
+.pm--pause {
+    --pm-mask: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+    --pm-bg: var(--bg-dark);
+    --pm-ink: var(--text-on-dark);
+    --pm-muted: rgba(255, 255, 255, 0.55);
+    --pm-line: rgba(255, 255, 255, 0.16);
+    border-top: 1px solid var(--pm-line);
+    border-bottom: 1px solid var(--pm-line);
+    padding: 34px 0 36px;
+}
+
+.pm--pause .pm__label {
+    color: var(--pm-muted);
+}
+
+.pm--pause .pm__logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.72;
+}
+
+.pm--pause .pm__item:hover .pm__logo {
+    opacity: 1;
+}
+
+.pm__control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--pm-line);
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.pm__control:hover,
+.pm__control:focus-visible {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+.pm__control svg {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+}
+
+.pm--pause.is-paused .pm__track {
+    animation-play-state: paused;
+}
+
+/* variant 4 — bordered tiles, equal weight ------------------------ */
+
+.pm--cards {
+    --pm-gap: 20px;
+    --pm-bg: var(--bg-elevated);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 44px;
+}
+
+.pm--cards .pm__set {
+    align-items: stretch;
+}
+
+.pm--cards .pm__item {
+    width: 196px;
+    height: 96px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+    background: var(--bg-elevated);
+    transition: border-color 200ms var(--ease), background 200ms var(--ease);
+}
+
+.pm--cards .pm__item:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-soft);
+}
+
+.pm--cards .pm__logo {
+    --pm-logo-h: 34px;
+    height: var(--pm-logo-h);
+    width: auto;
+    max-width: 152px;
+    opacity: 0.8;
+}
+
+.pm--cards .pm__item:hover .pm__logo {
+    opacity: 1;
+}
+
+/* variant 5 — MBL sister-companies treatment ---------------------- */
+
+.pm--mbl {
+    --pm-gap: 96px;
+    --pm-logo-h: 62px;
+    --pm-bg: #ffffff;
+    background: #ffffff;
+    border-top: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 56px 0 60px;
+}
+
+.pm--mbl .pm__head--mbl {
+    display: block;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.pm--mbl .pm__heading {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 300;
+    font-size: clamp(26px, 3vw, 40px);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #58585a;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.pm--mbl .pm__rule {
+    width: 190px;
+    height: 3px;
+    background: #34a7df;
+    margin: 16px auto 42px;
+}
+
+.pm--mbl .pm__logo {
+    filter: none;
+    opacity: 1;
+}
+
+/* style badge ----------------------------------------------------- */
+
+.pm-badge {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 2147483000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: rgba(6, 47, 39, 0.92);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    opacity: 0.94;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+}
+
+.pm-badge a {
+    color: #9fe0a6;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(159, 224, 166, 0.4);
+}
+
+.pm-badge a:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+/* dark theme ------------------------------------------------------ */
+
+html[data-theme="dark"] .pm:not(.pm--pause):not(.pm--mbl) .pm__logo {
+    filter: invert(1) grayscale(1) brightness(1.15);
+    opacity: 0.6;
+}
+
+html[data-theme="dark"] .pm:not(.pm--pause):not(.pm--mbl) .pm__item:hover .pm__logo {
+    filter: invert(1) grayscale(1) brightness(1.15);
+    opacity: 1;
+}
+
+/* reduced motion -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .pm__track {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .pm__set {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+        row-gap: 24px;
+    }
+    .pm__set[aria-hidden="true"] {
+        display: none;
+    }
+    .pm--cards .pm__set {
+        justify-content: center;
+    }
+}
+
+/* mobile ---------------------------------------------------------- */
+
+@media (max-width: 720px) {
+    .pm {
+        --pm-gap: 44px;
+        --pm-logo-h: 30px;
+        padding: 32px 0 34px;
+    }
+    .pm__head {
+        margin-bottom: 22px;
+    }
+    .pm--rows .pm__logo {
+        --pm-logo-h: 26px;
+    }
+    .pm--cards .pm__item {
+        width: 148px;
+        height: 80px;
+    }
+    .pm--cards .pm__logo {
+        --pm-logo-h: 26px;
+        max-width: 116px;
+    }
+    .pm--mbl {
+        --pm-gap: 56px;
+        --pm-logo-h: 40px;
+        padding: 40px 0 44px;
+    }
+    .pm--mbl .pm__rule {
+        margin: 12px auto 28px;
+    }
+    .pm-badge {
+        left: 10px;
+        bottom: 10px;
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+}
