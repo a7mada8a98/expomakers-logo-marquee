@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner marquee — five styles | EXPOMAKERS</title>
+<link rel="preload" href="assets/fonts/urbanist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Urbanist";src:url("assets/fonts/urbanist-normal-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  :root{--green-dark:#062f27;--bg:#f7f5ef;--text:#12231e;--muted:#68716d;--line:#d9ded9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Urbanist","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{width:min(1000px,92%);margin:0 auto;padding:64px 0 80px}
+  .kicker{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
+  .lede{font-size:18px;color:var(--muted);max-width:64ch;margin-bottom:12px}
+  .note{font-size:14px;color:var(--muted);max-width:70ch;margin-bottom:44px}
+  ol{list-style:none;display:grid;gap:14px}
+  li a{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:20px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:border-color .2s,transform .2s}
+  li a:hover{border-color:#b9c3b9;transform:translateY(-1px)}
+  .num{font-size:26px;font-weight:300;color:#9aa89f}
+  .name{font-size:18px;font-weight:600}
+  .desc{font-size:14px;color:var(--muted);margin-top:2px}
+  .go{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dark);border-bottom:1px solid #cfd8cf;padding-bottom:2px}
+  footer{margin-top:52px;font-size:13px;color:var(--muted)}
+  footer code{background:#eee9dd;padding:1px 5px;border-radius:4px;font-size:12px}
+  @media(max-width:640px){li a{grid-template-columns:36px 1fr;gap:14px}.go{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">EXPOMAKERS · home page study</p>
+  <h1>Partner marquee — five styles</h1>
+  <p class="lede">Each page below is the live expomakers.group home page as it is today, with one partner marquee added in the same place. Nothing else on the page was changed.</p>
+  <p class="note">The marquee sits directly under the hero, before "One partner, one contract", and holds ten logos: MBL plus the nine sister companies. Hover a row to stop it. The small label at the bottom left of each page names the style you are looking at.</p>
+  <ol>
+    <li><a href="style-1-fade.html">
+      <span class="num">01</span>
+      <span><span class="name">Soft fade</span><span class="desc">One quiet row, edges fading out, greyscale until hover</span></span>
+      <span class="go">Open</span></a></li>
+    <li><a href="style-2-two-rows.html">
+      <span class="num">02</span>
+      <span><span class="name">Two rows, opposite</span><span class="desc">Two thinner rows drifting against each other, no label</span></span>
+      <span class="go">Open</span></a></li>
+    <li><a href="style-3-pause.html">
+      <span class="num">03</span>
+      <span><span class="name">Dark band, pause control</span><span class="desc">Logos knocked out white on the dark green, with a pause button</span></span>
+      <span class="go">Open</span></a></li>
+    <li><a href="style-4-cards.html">
+      <span class="num">04</span>
+      <span><span class="name">Equal tiles</span><span class="desc">Every logo in the same bordered tile, so no logo looks bigger than another</span></span>
+      <span class="go">Open</span></a></li>
+    <li><a href="style-5-mbl.html">
+      <span class="num">05</span>
+      <span><span class="name">MBL sister-companies</span><span class="desc">MBL's own treatment from mbl.com.sa: centred heading, blue rule, large logos</span></span>
+      <span class="go">Open</span></a></li>
+  </ol>
+  <footer>Pages are static copies. Navigation links open the live site. Source and notes: <code>README.md</code>.</footer>
+</div>
+</body>
+</html>
